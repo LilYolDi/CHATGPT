@@ -1,0 +1,158 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#212121">
+  <title>ChatGPT</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="app">
+
+  <aside class="sidebar" id="sidebar">
+    <div class="side-top">
+      <div class="brand">
+        <span class="brand-icon">✳</span>
+        <span>ChatGPT</span>
+      </div>
+      <button class="icon-btn" id="closeSidebar">✕</button>
+    </div>
+
+    <button class="side-button" id="newChat">
+      <span>＋</span> Новый чат
+    </button>
+
+    <button class="side-button">
+      <span>⌕</span> Поиск чатов
+    </button>
+
+    <div class="history-title">Ваши чаты</div>
+    <div id="history" class="history"></div>
+
+    <div class="sidebar-bottom">
+      <button class="profile" id="profileButton">
+        <div class="avatar">U</div>
+        <div class="profile-info">
+          <strong>Мой аккаунт</strong>
+          <small>Бесплатный план</small>
+        </div>
+        <span>•••</span>
+      </button>
+    </div>
+  </aside>
+
+  <main class="main">
+
+    <header class="topbar">
+      <div class="top-left">
+        <button class="icon-btn menu-btn" id="openSidebar">☰</button>
+
+        <button class="model-button" id="modelButton">
+          ChatGPT <span>⌄</span>
+        </button>
+
+        <div class="model-menu hidden" id="modelMenu">
+          <button data-model="gpt-4.1-mini">
+            <strong>Быстрая модель</strong>
+            <small>GPT-4.1 mini</small>
+          </button>
+          <button data-model="gpt-4.1">
+            <strong>Умная модель</strong>
+            <small>GPT-4.1</small>
+          </button>
+        </div>
+      </div>
+
+      <div class="top-right">
+        <button class="share-button" id="shareButton">↗ Поделиться</button>
+        <button class="icon-btn" id="settingsButton">⚙</button>
+      </div>
+    </header>
+
+    <section class="chat-area" id="chatArea">
+
+      <div class="welcome" id="welcome">
+        <h1>Чем я могу помочь?</h1>
+
+        <div class="suggestions">
+          <button data-prompt="Объясни сложную тему простыми словами">
+            <span>✧</span> Объяснить что-нибудь
+          </button>
+
+          <button data-prompt="Напиши красивый текст">
+            <span>✎</span> Написать текст
+          </button>
+
+          <button data-prompt="Помоги написать программу">
+            <span>⌘</span> Написать код
+          </button>
+
+          <button data-prompt="Предложи интересные идеи">
+            <span>☼</span> Найти идеи
+          </button>
+        </div>
+      </div>
+
+      <div class="messages" id="messages"></div>
+
+    </section>
+
+    <footer class="composer-area">
+      <div class="composer">
+
+        <button class="attach-button" id="attachButton" title="Добавить файл">＋</button>
+
+        <textarea
+          id="messageInput"
+          rows="1"
+          placeholder="Спросите что угодно"
+        ></textarea>
+
+        <button class="voice-button" id="voiceButton" title="Голосовой ввод">🎙</button>
+
+        <button class="send-button" id="sendButton" title="Отправить">
+          ↑
+        </button>
+
+        <input type="file" id="fileInput" hidden>
+
+      </div>
+
+      <div class="disclaimer">
+        ChatGPT может допускать ошибки. Проверяйте важную информацию.
+      </div>
+    </footer>
+
+  </main>
+</div>
+
+<div class="modal hidden" id="settingsModal">
+  <div class="modal-content">
+    <button class="modal-close" id="closeSettings">✕</button>
+    <h2>Настройки</h2>
+    <p>Настройки интерфейса</p>
+
+    <label class="setting-row">
+      <span>Тёмная тема</span>
+      <input type="checkbox" id="darkTheme" checked>
+    </label>
+
+    <label class="setting-row">
+      <span>Светлая тема</span>
+      <input type="checkbox" id="lightTheme">
+    </label>
+
+    <button class="clear-button" id="clearHistory">
+      Удалить историю чатов
+    </button>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
